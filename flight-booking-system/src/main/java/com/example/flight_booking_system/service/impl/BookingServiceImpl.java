@@ -257,19 +257,32 @@ public class BookingServiceImpl implements BookingService {
 public BookingResponse getBookingByReference(
         String bookingReference) {
 
-    Booking booking = bookingRepository
-            .findByBookingReference(bookingReference)
-            .orElseThrow(() ->
-                    new ResourceNotFoundException(
-                            "Booking not found."));
+        Booking booking = bookingRepository
+                .findByBookingReference(bookingReference)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Booking not found."));
 
-    List<Passenger> passengers =
-            passengerRepository.findByBookingBookingId(
-                    booking.getBookingId());
+        List<Passenger> passengers =
+                passengerRepository.findByBookingBookingId(
+                        booking.getBookingId());
 
-    return mapToResponse(
-            booking,
-            passengers);
-}
+        return mapToResponse(
+                booking,
+                passengers);
+    }
 
-}
+    @Override
+    public List<BookingResponse> getBookingsByUserId(Long userId) {
+        List<Booking> bookings = bookingRepository.findByUserId(userId);
+
+        return bookings.stream()
+                .map(booking -> {
+                    List<Passenger> passengers = passengerRepository
+                            .findByBookingBookingId(booking.getBookingId());
+                    return mapToResponse(booking, passengers);
+                })
+                .toList();
+    }
+
+} 

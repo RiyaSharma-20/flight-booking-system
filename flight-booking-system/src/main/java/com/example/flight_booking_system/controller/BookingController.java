@@ -42,4 +42,12 @@ public class BookingController {
                 bookingService.getBookingByReference(
                         bookingReference));
     }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<BookingResponse>> getBookingsByUserId(
+            @PathVariable Long userId) {
+
+        return ResponseEntity.ok(
+                bookingService.getBookingsByUserId(userId));
+    }
 }
