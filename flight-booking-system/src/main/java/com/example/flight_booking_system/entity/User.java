@@ -2,8 +2,12 @@ package com.example.flight_booking_system.entity;
 
 import java.time.LocalDateTime;
 
+import com.example.flight_booking_system.enums.Role;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -50,8 +54,12 @@ public class User {
   @Column(nullable = false)
   private String phone;
 
+  @Enumerated(EnumType.STRING)
   @Column(nullable = false)
-  private String role = "USER";
+  private Role role;
+
+  @Column(nullable = false)
+  private Boolean enabled;
 
   @Column(nullable = false, updatable = false)
   private LocalDateTime createdAt;

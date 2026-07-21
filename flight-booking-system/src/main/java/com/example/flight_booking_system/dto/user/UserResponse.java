@@ -1,4 +1,5 @@
 package com.example.flight_booking_system.dto.user;
+import com.example.flight_booking_system.enums.Role;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,5 +19,9 @@ public class UserResponse {
     private String email;
 
     private String phone;
+
+    private Role role;
+
+    private Boolean enabled;
 
 }

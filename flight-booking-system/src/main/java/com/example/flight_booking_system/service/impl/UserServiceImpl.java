@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.example.flight_booking_system.dto.user.UserRequest;
 import com.example.flight_booking_system.dto.user.UserResponse;
 import com.example.flight_booking_system.entity.User;
+import com.example.flight_booking_system.enums.Role;
 import com.example.flight_booking_system.exception.ResourceNotFoundException;
 import com.example.flight_booking_system.repository.UserRepository;
 import com.example.flight_booking_system.service.UserService;
@@ -28,6 +29,11 @@ public class UserServiceImpl implements UserService {
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
         user.setPassword(request.getPassword());
+
+        // Temporary (BCrypt will be added in Phase 11.3)
+        user.setRole(Role.USER);
+
+        user.setEnabled(true);
         user.setPhone(request.getPhone());
 
         User savedUser = userRepository.save(user);
@@ -91,6 +97,10 @@ public class UserServiceImpl implements UserService {
         response.setLastName(user.getLastName());
         response.setEmail(user.getEmail());
         response.setPhone(user.getPhone());
+        response.setPhone(user.getPhone());
+
+        response.setRole(user.getRole());
+        response.setEnabled(user.getEnabled());
 
         return response;
     }
