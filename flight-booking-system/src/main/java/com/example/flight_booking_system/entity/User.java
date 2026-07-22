@@ -18,6 +18,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -64,9 +65,6 @@ public class User {
 
   @Column(nullable = false, updatable = false)
   private LocalDateTime createdAt;
-
-  public User() {
-  }
 
   @PrePersist
   public void prePersist() {
