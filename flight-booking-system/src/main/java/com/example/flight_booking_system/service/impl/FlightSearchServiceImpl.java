@@ -21,6 +21,10 @@ public class FlightSearchServiceImpl implements FlightSearchService {
 
     @Override
     public List<FlightSearchResponse> searchFlights(FlightSearchRequest request) {
+        System.out.println("Inside searchFlights()");
+    System.out.println("Source: " + request.getSourceAirportId());
+    System.out.println("Destination: " + request.getDestinationAirportId());
+    System.out.println("Journey Date: " + request.getJourneyDate());
         if (request.getSourceAirportId().equals(request.getDestinationAirportId())) {
 
         throw new BadRequestException(
@@ -30,19 +34,21 @@ public class FlightSearchServiceImpl implements FlightSearchService {
 
         List<FlightDate> flightDates =
                 flightDateRepository
-                        .findByFlight_SourceAirport_AirportIdAndFlight_DestinationAirport_AirportIdAndJourneyDateAndStatusIgnoreCase(
+                        .findByFlight_SourceAirport_AirportIdAndFlight_DestinationAirport_AirportIdAndJourneyDate(
                                 request.getSourceAirportId(),
                                 request.getDestinationAirportId(),
-                                request.getJourneyDate(),
-                                "Scheduled");
+                                request.getJourneyDate()
+                        );
 
         List<FlightSearchResponse> responseList = new ArrayList<>();
 
         for (FlightDate flightDate : flightDates) {
-
-        if (flightDate.getAvailableSeats() <= 0) {
-                continue;
-        }
+        
+        //  // Skip sold out flights
+        // if ("SOLD_OUT".equalsIgnoreCase(flightDate.getStatus())
+        //         || flightDate.getAvailableSeats() <= 0) {
+        //     continue;
+        // }
 
             FlightSearchResponse response = new FlightSearchResponse();
 

@@ -68,6 +68,8 @@ public class SecurityConfig {
             throws Exception {
  
         http
+
+                .cors(org.springframework.security.config.Customizer.withDefaults())
  
                 .csrf(csrf -> csrf.disable())
  
@@ -86,6 +88,21 @@ public class SecurityConfig {
                         // Public APIs
                         .requestMatchers(
                                 "/api/auth/**")
+                        .permitAll()
+
+                        //Flight Search and Mapping
+                        .requestMatchers(
+                                "/api/search/**",
+                                "/api/airports/**",
+                                "/api/flights/**",
+                                "/api/flight-dates/**")
+                        .permitAll()
+
+                        .requestMatchers(
+                                "/api/bookings/**",
+                                "/api/seat-selection/**",
+                                "/api/additional-services/**",
+                                "/api/tickets/**")
                         .permitAll()
  
                         // Temporary User APIs (remove later if desired)

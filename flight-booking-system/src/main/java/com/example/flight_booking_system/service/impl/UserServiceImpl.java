@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.flight_booking_system.dto.user.UserRequest;
@@ -18,6 +19,9 @@ import com.example.flight_booking_system.service.UserService;
 public class UserServiceImpl implements UserService {
 
     @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
     private UserRepository userRepository;
 
     @Override
@@ -28,7 +32,7 @@ public class UserServiceImpl implements UserService {
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
-        user.setPassword(request.getPassword());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         // Temporary (BCrypt will be added in Phase 11.3)
         user.setRole(Role.USER);
@@ -70,7 +74,9 @@ public class UserServiceImpl implements UserService {
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
-        user.setPassword(request.getPassword());
+        if (request.getPassword() != null && !request.getPassword().isBlank()) {
+    user.setPassword(passwordEncoder.encode(request.getPassword()));
+}
         user.setPhone(request.getPhone());
 
         User updatedUser = userRepository.save(user);
@@ -97,7 +103,7 @@ public class UserServiceImpl implements UserService {
         response.setLastName(user.getLastName());
         response.setEmail(user.getEmail());
         response.setPhone(user.getPhone());
-        response.setPhone(user.getPhone());
+
 
         response.setRole(user.getRole());
         response.setEnabled(user.getEnabled());

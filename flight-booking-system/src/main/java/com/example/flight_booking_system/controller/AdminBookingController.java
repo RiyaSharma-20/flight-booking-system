@@ -10,6 +10,7 @@ import com.example.flight_booking_system.service.AdminBookingService;
  
 @RestController
 @RequestMapping("/api/admin/bookings")
+@CrossOrigin(origins = "*")
 public class AdminBookingController {
  
     private final AdminBookingService adminBookingService;

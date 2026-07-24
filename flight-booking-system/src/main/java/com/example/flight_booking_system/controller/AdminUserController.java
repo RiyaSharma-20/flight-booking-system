@@ -15,6 +15,7 @@ import jakarta.validation.Valid;
  
 @RestController
 @RequestMapping("/api/admin/users")
+@CrossOrigin(origins = "*")
 @Validated
 public class AdminUserController {
  

@@ -14,6 +14,7 @@ import jakarta.validation.Valid;
  
 @RestController
 @RequestMapping("/api/auth")
+@CrossOrigin(origins = "*")
 @Validated
 public class AuthController {
  

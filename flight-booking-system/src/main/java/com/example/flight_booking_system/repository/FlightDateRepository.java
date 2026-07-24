@@ -18,10 +18,10 @@ public interface FlightDateRepository extends JpaRepository<FlightDate, Long> {
     boolean existsByFlightFlightIdAndJourneyDate(Long flightId,
                                                  LocalDate journeyDate);
 
-        List<FlightDate> findByFlight_SourceAirport_AirportIdAndFlight_DestinationAirport_AirportIdAndJourneyDateAndStatusIgnoreCase(
+        List<FlightDate> findByFlight_SourceAirport_AirportIdAndFlight_DestinationAirport_AirportIdAndJourneyDate(
         Long sourceAirportId,
         Long destinationAirportId,
-        LocalDate journeyDate,
-        String status);
+        LocalDate journeyDate
+);
 
 }

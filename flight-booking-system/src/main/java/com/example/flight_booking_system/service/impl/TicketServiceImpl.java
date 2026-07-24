@@ -41,9 +41,13 @@ public class TicketServiceImpl implements TicketService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Booking not found"));
 
-        if (ticketRepository.findByBookingBookingId(booking.getBookingId()).isPresent()) {
-            throw new BadRequestException("Ticket already generated for this booking.");
-        }
+        Ticket existingTicket = ticketRepository
+        .findByBookingBookingId(booking.getBookingId())
+        .orElse(null);
+
+if (existingTicket != null) {
+    return mapToResponse(existingTicket);
+}
 
         Ticket ticket = new Ticket();
 

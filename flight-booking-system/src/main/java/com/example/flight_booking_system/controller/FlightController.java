@@ -16,6 +16,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/flights")
+@CrossOrigin(origins = "*")
 @Validated
 public class FlightController {
 
